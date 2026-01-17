@@ -135,6 +135,6 @@ public class ColumnMapping {
 
     @Override
     public String toString() {
-        return String.format("%s -> %s (%s)", excelColumnName.get(), sqlColumnName.get(), sqlDataType.get());
+        return "%s -> %s (%s)".formatted(excelColumnName.get(), sqlColumnName.get(), sqlDataType.get());
     }
 }

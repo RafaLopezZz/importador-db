@@ -105,6 +105,6 @@ public class ExcelSheet {
 
     @Override
     public String toString() {
-        return String.format("%s (%d filas, %d columnas)", sheetName.get(), rowCount.get(), columnCount.get());
+        return "%s (%d filas, %d columnas)".formatted(sheetName.get(), rowCount.get(), columnCount.get());
     }
 }

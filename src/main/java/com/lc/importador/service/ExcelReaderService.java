@@ -160,7 +160,7 @@ public class ExcelReaderService {
                 
                 // Agregar datos de muestra
                 if (!samples.isEmpty()) {
-                    Object sample = samples.get(0).get(i);
+                    Object sample = samples.getFirst().get(i);
                     mapping.setSampleData(sample != null ? sample.toString() : "");
                 }
                 

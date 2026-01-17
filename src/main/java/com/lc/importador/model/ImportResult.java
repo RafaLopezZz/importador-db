@@ -133,7 +133,7 @@ public class ImportResult {
 
     @Override
     public String toString() {
-        return String.format("ImportResult{success=%s, rows=%d/%d, errors=%d, duration=%dms}",
-                success, rowsInserted, rowsProcessed, rowsWithErrors, getDurationMillis());
+        return "ImportResult{success=%s, rows=%d/%d, errors=%d, duration=%dms}".formatted(
+            success, rowsInserted, rowsProcessed, rowsWithErrors, getDurationMillis());
     }
 }
