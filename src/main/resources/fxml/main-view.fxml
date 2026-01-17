@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.lc.importador.controller.MainController" stylesheets="@../styles/application.css">
+    
+    <!-- Header -->
+    <top>
+        <VBox styleClass="header">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            <Label text="ImportadorDB - Excel to Database Importer" styleClass="title">
+                <font>
+                    <Font name="System Bold" size="24"/>
+                </font>
+            </Label>
+            <Label text="Importe archivos Excel a bases de datos MySQL, PostgreSQL, MariaDB o Firebird" styleClass="subtitle">
+                <font>
+                    <Font size="12"/>
+                </font>
+            </Label>
+        </VBox>
+    </top>
+    
+    <!-- Main Content -->
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <!-- Tab 1: Archivo y Hojas -->
+            <Tab text="1. Archivo y Hojas">
+                <VBox spacing="15">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    
+                    <!-- File Selection -->
+                    <TitledPane text="Selección de Archivo" collapsible="false">
+                        <VBox spacing="10">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                            <Label text="Ruta del archivo Excel:" styleClass="label-bold"/>
+                            <HBox spacing="10">
+                                <TextField fx:id="filePathTextField" promptText="Seleccione un archivo .xlsx o .xls" HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="browseButton" text="Examinar..." styleClass="primary-button"/>
+                                <Button fx:id="loadSheetsButton" text="Cargar Hojas" styleClass="success-button"/>
+                            </HBox>
+                        </VBox>
+                    </TitledPane>
+                    
+                    <!-- Sheets Table -->
+                    <TitledPane text="Hojas del Archivo" collapsible="false" VBox.vgrow="ALWAYS">
+                        <VBox spacing="10" VBox.vgrow="ALWAYS">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                            <TableView fx:id="sheetsTableView" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="sheetSelectColumn" text="✓" prefWidth="40" style="-fx-alignment: CENTER;"/>
+                                    <TableColumn fx:id="sheetNameColumn" text="Nombre de Hoja" prefWidth="250"/>
+                                    <TableColumn fx:id="sheetRowsColumn" text="Filas" prefWidth="100" style="-fx-alignment: CENTER;"/>
+                                    <TableColumn fx:id="sheetColumnsColumn" text="Columnas" prefWidth="100" style="-fx-alignment: CENTER;"/>
+                                    <TableColumn fx:id="sheetHasHeaderColumn" text="Tiene Encabezado" prefWidth="150" style="-fx-alignment: CENTER;"/>
+                                </columns>
+                            </TableView>
+                            <Button fx:id="previewButton" text="Previsualizar Hoja Seleccionada" styleClass="secondary-button"/>
+                        </VBox>
+                    </TitledPane>
+                </VBox>
+            </Tab>
+            
+            <!-- Tab 2: Mapeo de Columnas -->
+            <Tab text="2. Mapeo de Columnas">
+                <VBox spacing="15">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    
+                    <TitledPane text="Mapeo de Columnas Excel → SQL" collapsible="false" VBox.vgrow="ALWAYS">
+                        <VBox spacing="10" VBox.vgrow="ALWAYS">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                            <HBox spacing="10">
+                                <Button fx:id="inferMappingButton" text="Inferir Mapeo Automático" styleClass="primary-button"/>
+                                <Label text="(Analiza 200 filas para detectar tipos de datos)" styleClass="help-text"/>
+                            </HBox>
+                            <TableView fx:id="mappingTableView" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="mappingIncludedColumn" text="✓" prefWidth="40" style="-fx-alignment: CENTER;"/>
+                                    <TableColumn fx:id="mappingExcelColumn" text="Columna Excel" prefWidth="200"/>
+                                    <TableColumn fx:id="mappingSqlColumn" text="Columna SQL" prefWidth="200"/>
+                                    <TableColumn fx:id="mappingTypeColumn" text="Tipo de Datos" prefWidth="180"/>
+                                    <TableColumn fx:id="mappingSampleColumn" text="Dato de Muestra" prefWidth="200"/>
+                                </columns>
+                            </TableView>
+                            <Label text="Haga doble clic en las celdas para editar nombres de columnas y tipos de datos" styleClass="help-text"/>
+                        </VBox>
+                    </TitledPane>
+                </VBox>
+            </Tab>
+            
+            <!-- Tab 3: Configuración de Base de Datos -->
+            <Tab text="3. Base de Datos">
+                <VBox spacing="15">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    
+                    <TitledPane text="Configuración de Conexión" collapsible="false">
+                        <GridPane hgap="15" vgap="12">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+                            
+                            <Label text="Motor de BD:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="label-bold"/>
+                            <ComboBox fx:id="dbEngineComboBox" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250"/>
+                            
+                            <Label text="Host:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="label-bold"/>
+                            <TextField fx:id="dbHostTextField" GridPane.columnIndex="1" GridPane.rowIndex="1" promptText="localhost" prefWidth="250"/>
+                            
+                            <Label text="Puerto:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="label-bold"/>
+                            <TextField fx:id="dbPortTextField" GridPane.columnIndex="1" GridPane.rowIndex="2" promptText="3306" prefWidth="250"/>
+                            
+                            <Label text="Base de Datos:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="label-bold"/>
+                            <TextField fx:id="dbNameTextField" GridPane.columnIndex="1" GridPane.rowIndex="3" promptText="nombre_bd" prefWidth="250"/>
+                            
+                            <Label text="Usuario:" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="label-bold"/>
+                            <TextField fx:id="dbUserTextField" GridPane.columnIndex="1" GridPane.rowIndex="4" promptText="usuario" prefWidth="250"/>
+                            
+                            <Label text="Contraseña:" GridPane.columnIndex="0" GridPane.rowIndex="5" styleClass="label-bold"/>
+                            <PasswordField fx:id="dbPasswordField" GridPane.columnIndex="1" GridPane.rowIndex="5" promptText="••••••" prefWidth="250"/>
+                            
+                            <HBox spacing="10" GridPane.columnIndex="0" GridPane.rowIndex="6" GridPane.columnSpan="2">
+                                <Button fx:id="testConnectionButton" text="Probar Conexión" styleClass="primary-button"/>
+                                <Label fx:id="connectionStatusLabel" text="" style="-fx-font-weight: bold;"/>
+                            </HBox>
+                        </GridPane>
+                    </TitledPane>
+                    
+                    <TitledPane text="Opciones de Importación" collapsible="false">
+                        <GridPane hgap="15" vgap="12">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+                            
+                            <Label text="Nombre de Tabla:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="label-bold"/>
+                            <TextField fx:id="tableNameTextField" GridPane.columnIndex="1" GridPane.rowIndex="0" promptText="mi_tabla" prefWidth="250"/>
+                            
+                            <CheckBox fx:id="createTableCheckBox" text="Crear tabla si no existe" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="2"/>
+                            <CheckBox fx:id="overwriteCheckBox" text="Sobrescribir tabla (DROP TABLE)" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2"/>
+                            <CheckBox fx:id="appendCheckBox" text="Agregar datos a tabla existente (APPEND)" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.columnSpan="2"/>
+                            <CheckBox fx:id="dryRunCheckBox" text="Dry-run (solo generar SQL sin ejecutar)" GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.columnSpan="2"/>
+                            <CheckBox fx:id="useTransactionsCheckBox" text="Usar transacciones (con rollback en errores)" GridPane.columnIndex="0" GridPane.rowIndex="5" GridPane.columnSpan="2"/>
+                            
+                            <Label text="Tamaño de batch:" GridPane.columnIndex="0" GridPane.rowIndex="6" styleClass="label-bold"/>
+                            <Spinner fx:id="batchSizeSpinner" GridPane.columnIndex="1" GridPane.rowIndex="6" prefWidth="150" editable="true"/>
+                        </GridPane>
+                    </TitledPane>
+                </VBox>
+            </Tab>
+            
+            <!-- Tab 4: Importar y Logs -->
+            <Tab text="4. Importar">
+                <VBox spacing="15">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    
+                    <TitledPane text="Control de Importación" collapsible="false">
+                        <VBox spacing="15">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+                            <HBox spacing="15" alignment="CENTER">
+                                <Button fx:id="importButton" text="▶ Iniciar Importación" styleClass="success-button" prefWidth="200" prefHeight="40">
+                                    <font>
+                                        <Font name="System Bold" size="14"/>
+                                    </font>
+                                </Button>
+                                <Button fx:id="cancelButton" text="⬛ Cancelar" styleClass="danger-button" prefWidth="150" prefHeight="40" disable="true">
+                                    <font>
+                                        <Font name="System Bold" size="14"/>
+                                    </font>
+                                </Button>
+                            </HBox>
+                            
+                            <Separator/>
+                            
+                            <Label text="Progreso:" styleClass="label-bold"/>
+                            <ProgressBar fx:id="progressBar" progress="0" prefWidth="Infinity"/>
+                            <Label fx:id="progressLabel" text="Esperando..." styleClass="progress-label"/>
+                        </VBox>
+                    </TitledPane>
+                    
+                    <TitledPane text="Registro de Actividad" collapsible="false" VBox.vgrow="ALWAYS">
+                        <VBox VBox.vgrow="ALWAYS">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                            <TextArea fx:id="logTextArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" 
+                                      style="-fx-font-family: 'Consolas', 'Monaco', monospace; -fx-font-size: 11px;"/>
+                        </VBox>
+                    </TitledPane>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+    
+    <!-- Footer -->
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+            <Label text="ImportadorDB v1.0.0" styleClass="footer-text"/>
+            <Separator orientation="VERTICAL"/>
+            <Label text="© 2024 - Importador de Excel a Base de Datos" styleClass="footer-text"/>
+        </HBox>
+    </bottom>
+</BorderPane>
