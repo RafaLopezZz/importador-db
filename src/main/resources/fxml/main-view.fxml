@@ -217,7 +217,7 @@
             <padding>
                 <Insets top="10" right="20" bottom="10" left="20"/>
             </padding>
-            <Label text="ImportadorDB v1.2.5" styleClass="footer-text"/>
+            <Label text="ImportadorDB v1.0.0" styleClass="footer-text"/>
             <Separator orientation="VERTICAL"/>
             <Label text="© rlpDev 2026" styleClass="footer-text"/>
         </HBox>

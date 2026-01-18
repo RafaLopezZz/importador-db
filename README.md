@@ -9,6 +9,7 @@
 
 <p align="center">
   <strong>Herramienta profesional para importar archivos Excel a bases de datos relacionales</strong>
+  Esta nace de la necesidad de simplificar y agilizar el proceso de migración de datos desde hojas de cálculo hacia sistemas de gestión de bases de datos como MySQL, PostgreSQL, MariaDB y Firebird.
 </p>
 
 <p align="center">
@@ -219,5 +220,5 @@ Las contribuciones son bienvenidas. Por favor:
 ---
 
 <p align="center">
-  Desarrollado con ❤️ usando Java y JavaFX
+  Desarrollado con ❤️ por rafalopezzz
 </p>
