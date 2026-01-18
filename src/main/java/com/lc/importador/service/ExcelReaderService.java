@@ -1,19 +1,29 @@
 package com.lc.importador.service;
 
-import com.lc.importador.model.ExcelSheet;
-import com.lc.importador.model.ColumnMapping;
-import com.lc.importador.model.SqlDataType;
-import org.apache.poi.ss.usermodel.*;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
-import org.apache.poi.hssf.usermodel.HSSFWorkbook;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.DateUtil;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.lc.importador.model.ColumnMapping;
+import com.lc.importador.model.ExcelSheet;
+import com.lc.importador.model.SqlDataType;
 
 /**
  * Servicio para leer archivos Excel
@@ -126,7 +136,6 @@ public class ExcelReaderService {
             // Leer muestras de datos para inferir tipos
             List<List<Object>> samples = new ArrayList<>();
             int rowCount = 0;
-            int startRow = hasHeader ? 1 : 0;
             
             // Volver al inicio si no hay encabezado
             if (!hasHeader) {
@@ -160,7 +169,7 @@ public class ExcelReaderService {
                 
                 // Agregar datos de muestra
                 if (!samples.isEmpty()) {
-                    Object sample = samples.getFirst().get(i);
+                    Object sample = samples.get(0).get(i);
                     mapping.setSampleData(sample != null ? sample.toString() : "");
                 }
                 
@@ -177,14 +186,12 @@ public class ExcelReaderService {
      */
     private SqlDataType inferDataType(List<List<Object>> samples, int columnIndex) {
         Map<SqlDataType, Integer> typeVotes = new HashMap<>();
-        int nullCount = 0;
         
         for (List<Object> row : samples) {
             if (columnIndex >= row.size()) continue;
             
             Object value = row.get(columnIndex);
             if (value == null || value.toString().isBlank()) {
-                nullCount++;
                 continue;
             }
             

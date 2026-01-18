@@ -241,10 +241,12 @@ public class MainController {
             sheets.clear();
             sheets.addAll(loadedSheets);
             log("Cargadas " + loadedSheets.size() + " hojas");
+            progressLabel.textProperty().unbind();
             progressLabel.setText("Hojas cargadas: " + loadedSheets.size());
         });
         
         task.setOnFailed(e -> {
+            progressLabel.textProperty().unbind();
             showError("Error al cargar hojas", task.getException().getMessage());
             log("ERROR: " + task.getException().getMessage());
         });
@@ -255,9 +257,18 @@ public class MainController {
     
     @FXML
     private void handlePreview() {
-        ExcelSheet selectedSheet = sheetsTableView.getSelectionModel().getSelectedItem();
+        // Primero intentar con la fila seleccionada en el TableView
+        ExcelSheet tableSelected = sheetsTableView.getSelectionModel().getSelectedItem();
+        
+        // Si no hay fila seleccionada, buscar la primera hoja con checkbox marcado
+        final ExcelSheet selectedSheet = tableSelected != null ? tableSelected : 
+            sheets.stream()
+                .filter(ExcelSheet::isSelected)
+                .findFirst()
+                .orElse(null);
+        
         if (selectedSheet == null) {
-            showError("Error", "Por favor seleccione una hoja para previsualizar");
+            showError("Error", "Por favor seleccione una hoja (marque el checkbox o haga clic en la fila)");
             return;
         }
         
@@ -284,9 +295,18 @@ public class MainController {
     
     @FXML
     private void handleInferMapping() {
-        ExcelSheet selectedSheet = sheetsTableView.getSelectionModel().getSelectedItem();
+        // Primero intentar con la fila seleccionada en el TableView
+        ExcelSheet tableSelected = sheetsTableView.getSelectionModel().getSelectedItem();
+        
+        // Si no hay fila seleccionada, buscar la primera hoja con checkbox marcado
+        final ExcelSheet selectedSheet = tableSelected != null ? tableSelected : 
+            sheets.stream()
+                .filter(ExcelSheet::isSelected)
+                .findFirst()
+                .orElse(null);
+        
         if (selectedSheet == null) {
-            showError("Error", "Por favor seleccione una hoja para inferir el mapeo");
+            showError("Error", "Por favor seleccione una hoja (marque el checkbox o haga clic en la fila)");
             return;
         }
         
@@ -317,10 +337,12 @@ public class MainController {
             }
             
             log("Mapeo inferido: " + mappings.size() + " columnas");
+            progressLabel.textProperty().unbind();
             progressLabel.setText("Columnas mapeadas: " + mappings.size());
         });
         
         task.setOnFailed(e -> {
+            progressLabel.textProperty().unbind();
             showError("Error al inferir mapeo", task.getException().getMessage());
             log("ERROR: " + task.getException().getMessage());
         });
@@ -344,18 +366,18 @@ public class MainController {
         task.setOnSucceeded(e -> {
             boolean success = task.getValue();
             if (success) {
-                connectionStatusLabel.setText("✓ Conexión exitosa");
+                connectionStatusLabel.setText("Conexión exitosa");
                 connectionStatusLabel.setStyle("-fx-text-fill: green;");
                 log("Conexión a base de datos exitosa");
             } else {
-                connectionStatusLabel.setText("✗ Conexión fallida");
+                connectionStatusLabel.setText("Conexión fallida");
                 connectionStatusLabel.setStyle("-fx-text-fill: red;");
                 log("ERROR: No se pudo conectar a la base de datos");
             }
         });
         
         task.setOnFailed(e -> {
-            connectionStatusLabel.setText("✗ Error");
+            connectionStatusLabel.setText("Error");
             connectionStatusLabel.setStyle("-fx-text-fill: red;");
             log("ERROR: " + task.getException().getMessage());
         });
@@ -428,9 +450,9 @@ public class MainController {
                     Platform.runLater(() -> {
                         log("Hoja '" + sheet.getSheetName() + "': " + result);
                         if (result.isSuccess()) {
-                            log("  ✓ " + result.getRowsInserted() + " filas insertadas");
+                            log(result.getRowsInserted() + " filas insertadas");
                         } else {
-                            log("  ✗ Error en la importación");
+                            log("Error en la importación");
                             result.getErrors().forEach(err -> log("    - " + err));
                         }
                     });
@@ -448,7 +470,7 @@ public class MainController {
         };
         
         currentImportTask.setOnSucceeded(e -> {
-            log("=== IMPORTACIÓN COMPLETADA ===");
+            log("IMPORTACIÓN COMPLETADA EXITOSAMENTE");
             showInfo("Éxito", "Importación completada exitosamente");
             importButton.setDisable(false);
             cancelButton.setDisable(true);

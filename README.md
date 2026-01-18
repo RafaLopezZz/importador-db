@@ -1,351 +1,224 @@
-# ImportadorDB - Importador de Excel a Base de Datos
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-25-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 25"/>
+  <img src="https://img.shields.io/badge/JavaFX-25-1a73e8?style=for-the-badge&logo=java&logoColor=white" alt="JavaFX 25"/>
+  <img src="https://img.shields.io/badge/Maven-3.6+-C71A36?style=for-the-badge&logo=apache-maven&logoColor=white" alt="Maven"/>
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License MIT"/>
+</p>
 
-[![Java](https://img.shields.io/badge/Java-17%2B-orange.svg)](https://openjdk.java.net/)
-[![Maven](https://img.shields.io/badge/Maven-3.6%2B-blue.svg)](https://maven.apache.org/)
-[![JavaFX](https://img.shields.io/badge/JavaFX-21-green.svg)](https://openjfx.io/)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+<h1 align="center">📊 ImportadorDB</h1>
 
-Aplicación de escritorio con interfaz gráfica moderna (JavaFX) para importar archivos Excel (.xlsx, .xls) a bases de datos relacionales (MySQL, PostgreSQL, MariaDB, Firebird).
+<p align="center">
+  <strong>Herramienta profesional para importar archivos Excel a bases de datos relacionales</strong>
+  La herramienta nace de la necesidad de simplificar y agilizar el proceso de migración de datos desde hojas de cálculo Excel hacia bases de datos relacionales populares como MySQL, PostgreSQL, MariaDB y Firebird. Muchas organizaciones manejan grandes volúmenes de datos en formatos Excel y requieren una solución eficiente, segura y fácil de usar para transferir estos datos a sus sistemas de gestión de bases de datos.
+</p>
 
-## 🚀 Características Principales
+<p align="center">
+  <em>Importa archivos .xlsx y .xls a MySQL, PostgreSQL, MariaDB y Firebird con una interfaz moderna y amigable</em>
+</p>
 
-### Funcionalidades
-- ✅ **Importación de Excel**: Soporte completo para archivos .xlsx y .xls (incluso archivos grandes con streaming)
-- ✅ **Multi-motor**: MySQL, PostgreSQL, MariaDB y Firebird
-- ✅ **Interfaz gráfica moderna**: JavaFX con MaterialFX y ControlsFX
-- ✅ **Mapeo inteligente**: Inferencia automática de tipos de datos (analiza 200 filas por defecto)
-- ✅ **Previsualización**: Vista previa de datos antes de importar
-- ✅ **Múltiples opciones**: Crear tabla, sobrescribir, append, dry-run
-- ✅ **Transacciones**: Soporte completo con rollback automático en errores
-- ✅ **Batch inserts**: Inserción por lotes configurable (1000 registros por defecto)
-- ✅ **Reportes**: Exportación de reportes en texto, JSON y HTML
-- ✅ **Seguridad**: Cifrado de credenciales, PreparedStatements (anti-SQL injection)
+---
 
-### Tecnologías
-- **Apache POI**: Lectura de archivos Excel con soporte de streaming
-- **JDBC Drivers**: mysql-connector-j, postgresql, mariadb-java-client, jaybird (Firebird)
-- **HikariCP**: Pool de conexiones de alto rendimiento
-- **JavaFX 21**: Interfaz gráfica moderna
-- **MaterialFX**: Componentes UI con Material Design
-- **SLF4J + Logback**: Sistema de logging robusto
-- **Gson**: Exportación de reportes JSON
+## ✨ Características
 
-## 📋 Requisitos
+| Característica | Descripción |
+|----------------|-------------|
+| 📁 **Multi-formato** | Soporte completo para archivos Excel (.xlsx, .xls) incluyendo archivos grandes con streaming |
+| 🗄️ **Multi-motor** | Compatible con MySQL, PostgreSQL, MariaDB y Firebird |
+| 🎨 **UI Moderna** | Interfaz gráfica JavaFX con componentes Material Design |
+| 🔍 **Mapeo Inteligente** | Inferencia automática de tipos de datos analizando el contenido |
+| 👁️ **Previsualización** | Vista previa de datos antes de importar |
+| ⚡ **Alto Rendimiento** | Batch inserts configurables y pool de conexiones HikariCP |
+| 🔒 **Seguridad** | Cifrado AES de credenciales y PreparedStatements anti-SQL injection |
+| 📋 **Reportes** | Exportación de resultados en TXT, JSON y HTML |
 
-- **Java 17 o superior** (JDK recomendado: OpenJDK 17+)
-- **Maven 3.6 o superior**
-- **Base de datos**: MySQL 8.0+, PostgreSQL 12+, MariaDB 10.5+ o Firebird 3.0+
+---
 
-## 🛠️ Instalación y Construcción
+## 🚀 Inicio Rápido
 
-### 1. Clonar el repositorio
+### Requisitos
+
+- **Java 25+** ([Microsoft OpenJDK](https://learn.microsoft.com/es-es/java/openjdk/download) o [Eclipse Adoptium](https://adoptium.net/))
+- **Maven 3.6+** ([Descargar](https://maven.apache.org/download.cgi))
+- **Base de datos**: MySQL 8.0+ | PostgreSQL 12+ | MariaDB 10.5+ | Firebird 3.0+
+
+### Instalación
+
 ```bash
+# Clonar el repositorio
 git clone https://github.com/tu-usuario/importador-db.git
 cd importador-db
+
+# Compilar y generar JAR ejecutable
+mvn clean package -DskipTests
+
+# Ejecutar la aplicación
+java -jar target/importador-db-1.0.0.jar
 ```
 
-### 2. Compilar el proyecto
+### Scripts de Conveniencia (Windows)
+
+```batch
+:: Compilar el proyecto
+build.bat
+
+:: Ejecutar la aplicación
+run.bat
+```
+
+---
+
+## 📖 Guía de Uso
+
+### 1. Cargar Archivo Excel
+
+1. Haz clic en **"Examinar..."** y selecciona tu archivo `.xlsx` o `.xls`
+2. Haz clic en **"Cargar Hojas"** para listar las hojas disponibles
+3. Selecciona las hojas que deseas importar
+
+### 2. Configurar Mapeo
+
+1. Haz clic en **"Inferir Mapeo Automático"** para detectar tipos de datos
+2. El sistema analiza las primeras 200 filas para una inferencia precisa
+3. Puedes editar manualmente los nombres y tipos de columnas
+4. Usa **"Previsualizar"** para ver los datos antes de importar
+
+### 3. Configurar Base de Datos
+
+| Campo | Descripción |
+|-------|-------------|
+| **Motor** | MySQL, PostgreSQL, MariaDB o Firebird |
+| **Host** | Dirección del servidor (ej: `localhost`) |
+| **Puerto** | Puerto de conexión (ej: `3306` para MySQL) |
+| **Base de datos** | Nombre de la base de datos destino |
+| **Usuario/Contraseña** | Credenciales de acceso |
+
+### 4. Opciones de Importación
+
+| Opción | Descripción |
+|--------|-------------|
+| **Crear tabla** | Crea la tabla si no existe |
+| **Sobrescribir** | Elimina datos existentes antes de importar |
+| **Append** | Agrega datos a la tabla existente |
+| **Dry Run** | Simula la importación sin escribir en la BD |
+| **Batch Size** | Registros por lote (default: 1000) |
+
+---
+
+## 🏗️ Arquitectura
+
+El proyecto sigue el patrón **MVC (Model-View-Controller)** con una arquitectura de capas bien definida:
+
+```
+src/main/java/com/lc/importador/
+├── Main.java                    # Punto de entrada
+├── MainApp.java                 # Aplicación JavaFX
+├── controller/
+│   └── MainController.java      # Controlador principal
+├── model/
+│   ├── DatabaseConfig.java      # Configuración de conexión
+│   ├── DatabaseEngine.java      # Enum de motores soportados
+│   ├── ColumnMapping.java       # Mapeo de columnas Excel → SQL
+│   ├── ExcelSheet.java          # Modelo de hoja Excel
+│   ├── ImportOptions.java       # Opciones de importación
+│   ├── ImportResult.java        # Resultado de importación
+│   └── SqlDataType.java         # Tipos de datos SQL
+└── service/
+    ├── ExcelReaderService.java         # Lectura de Excel (Apache POI)
+    ├── DatabaseConnectionService.java  # Pool de conexiones (HikariCP)
+    ├── ImportService.java              # Lógica de importación
+    ├── ReportService.java              # Generación de reportes
+    └── EncryptionService.java          # Cifrado de credenciales
+```
+
+Para más detalles técnicos, consulta la [documentación de arquitectura](docs/ARCHITECTURE.md).
+
+---
+
+## 🛠️ Stack Tecnológico
+
+| Categoría | Tecnología | Versión |
+|-----------|------------|---------|
+| **UI** | JavaFX | 25.0.1 |
+| **Componentes UI** | MaterialFX | 11.17.0 |
+| **Excel** | Apache POI | 5.4.0 |
+| **Conexiones** | HikariCP | 6.2.1 |
+| **MySQL** | mysql-connector-j | 9.2.0 |
+| **PostgreSQL** | postgresql | 42.7.5 |
+| **MariaDB** | mariadb-java-client | 3.5.3 |
+| **Firebird** | jaybird | 6.0.0 |
+| **Logging** | SLF4J + Logback | 2.0.17 / 1.5.16 |
+| **JSON** | Gson | 2.12.1 |
+| **Testing** | JUnit 5 + Mockito | 5.12.0 / 5.15.2 |
+
+---
+
+## 🧪 Testing
+
+```bash
+# Ejecutar todas las pruebas
+mvn test
+
+# Ejecutar pruebas con reporte detallado
+mvn test -Dsurefire.useFile=false
+```
+
+---
+
+## 📁 Ejemplos
+
+El directorio `ejemplos/` contiene scripts SQL para configurar bases de datos de prueba:
+
+```bash
+ejemplos/
+├── README.md
+└── sql/
+    ├── mysql_setup.sql      # Setup para MySQL
+    ├── postgresql_setup.sql # Setup para PostgreSQL
+    ├── mariadb_setup.sql    # Setup para MariaDB
+    └── firebird_setup.sql   # Setup para Firebird
+```
+
+---
+
+## 🔧 Desarrollo
+
+### Compilar sin tests
 ```bash
 mvn clean compile
 ```
 
-### 3. Ejecutar pruebas
-```bash
-mvn test
-```
-
-### 4. Construir JAR ejecutable
-```bash
-mvn clean package
-```
-
-Esto generará un archivo `importador-db-1.0.0.jar` en la carpeta `target/`.
-
-## ▶️ Ejecución
-
-### Opción 1: Usando Maven
+### Ejecutar en modo desarrollo
 ```bash
 mvn javafx:run
 ```
 
-### Opción 2: Usando el JAR generado
+### Generar JAR ejecutable
 ```bash
-java -jar target/importador-db-1.0.0.jar
+mvn clean package
 ```
 
-### Opción 3: En Windows (con script)
-```cmd
-run.bat
-```
+El JAR generado incluye todas las dependencias y se encuentra en `target/importador-db-1.0.0.jar`.
 
-## 📖 Guía de Uso
+---
 
-### 1. Seleccionar Archivo Excel
-1. Click en **"Examinar..."**
-2. Seleccionar archivo `.xlsx` o `.xls`
-3. Click en **"Cargar Hojas"**
+## 📄 Licencia
 
-### 2. Configurar Hojas
-- Marcar las hojas que desea importar
-- Indicar si cada hoja tiene encabezado
-- Click en **"Previsualizar"** para ver los datos
+Este proyecto está bajo la Licencia MIT. Consulta el archivo [LICENSE](LICENSE) para más detalles.
 
-### 3. Mapeo de Columnas
-- Click en **"Inferir Mapeo Automático"**
-- El sistema analiza 200 filas para detectar tipos de datos
-- Editar nombres de columnas SQL haciendo doble clic
-- Cambiar tipos de datos según sea necesario
-- Desmarcar columnas que no desee importar
-
-### 4. Configurar Base de Datos
-1. Seleccionar motor de base de datos
-2. Ingresar host, puerto, nombre de BD
-3. Ingresar usuario y contraseña
-4. Click en **"Probar Conexión"**
-
-### 5. Opciones de Importación
-- **Nombre de tabla**: Nombre de la tabla destino
-- **Crear tabla**: Crea la tabla si no existe
-- **Sobrescribir**: Elimina la tabla existente (DROP TABLE)
-- **Append**: Agrega datos a tabla existente
-- **Dry-run**: Solo genera el SQL sin ejecutarlo
-- **Usar transacciones**: Habilita rollback automático
-- **Tamaño de batch**: Registros por lote (default: 1000)
-
-### 6. Importar
-- Click en **"Iniciar Importación"**
-- Monitorear el progreso en tiempo real
-- Al finalizar, guardar el reporte (opcional)
-
-## 📁 Estructura del Proyecto
-
-```
-importador-db/
-├── src/
-│   ├── main/
-│   │   ├── java/com/lc/importador/
-│   │   │   ├── MainApp.java                    # Aplicación principal JavaFX
-│   │   │   ├── controller/
-│   │   │   │   └── MainController.java         # Controlador de UI
-│   │   │   ├── model/
-│   │   │   │   ├── DatabaseEngine.java         # Enum de motores DB
-│   │   │   │   ├── DatabaseConfig.java         # Config de conexión
-│   │   │   │   ├── SqlDataType.java            # Tipos de datos SQL
-│   │   │   │   ├── ColumnMapping.java          # Mapeo de columnas
-│   │   │   │   ├── ExcelSheet.java             # Modelo de hoja
-│   │   │   │   ├── ImportOptions.java          # Opciones de importación
-│   │   │   │   └── ImportResult.java           # Resultado de importación
-│   │   │   └── service/
-│   │   │       ├── ExcelReaderService.java     # Lectura de Excel
-│   │   │       ├── DatabaseConnectionService.java # Conexiones DB
-│   │   │       ├── ImportService.java          # Importación principal
-│   │   │       ├── ReportService.java          # Generación de reportes
-│   │   │       └── EncryptionService.java      # Cifrado de credenciales
-│   │   └── resources/
-│   │       ├── fxml/
-│   │       │   └── main-view.fxml              # Layout de UI
-│   │       ├── styles/
-│   │       │   └── application.css             # Estilos CSS
-│   │       ├── database.properties             # Config default
-│   │       └── logback.xml                     # Config de logging
-│   └── test/
-│       └── java/com/lc/importador/             # Tests unitarios
-├── ejemplos/
-│   ├── libros_ejemplo.xlsx                     # Archivo Excel de ejemplo
-│   └── sql/
-│       ├── mysql_setup.sql                     # Setup para MySQL
-│       ├── postgresql_setup.sql                # Setup para PostgreSQL
-│       ├── mariadb_setup.sql                   # Setup para MariaDB
-│       └── firebird_setup.sql                  # Setup para Firebird
-├── pom.xml                                     # Configuración Maven
-└── README.md                                   # Este archivo
-```
-
-## 🗄️ Configuración de Base de Datos
-
-### MySQL
-```sql
-CREATE DATABASE importador_db;
-USE importador_db;
--- Las tablas se crean automáticamente
-```
-
-### PostgreSQL
-```sql
-CREATE DATABASE importador_db;
-\c importador_db
--- Las tablas se crean automáticamente
-```
-
-### MariaDB
-```sql
-CREATE DATABASE importador_db;
-USE importador_db;
--- Las tablas se crean automáticamente
-```
-
-### Firebird
-```sql
-CREATE DATABASE 'C:\datos\importador_db.fdb';
--- Las tablas se crean automáticamente
-```
-
-## 🔒 Seguridad
-
-- ✅ **Sin SQL Injection**: Uso exclusivo de PreparedStatements
-- ✅ **Credenciales cifradas**: Opción de cifrar contraseñas almacenadas
-- ✅ **No logging de passwords**: Las contraseñas no se registran en logs
-- ✅ **Conexiones seguras**: Uso de HikariCP con validación de conexiones
-
-## 🧪 Política de Validación
-
-### Inferencia de Tipos
-- Analiza las primeras 200 filas (configurable)
-- Si hay conflicto de tipos → marca como TEXT
-- Registra advertencias en el log
-
-### Hojas sin Encabezado
-- Genera columnas automáticamente: `col_1`, `col_2`, `col_3`...
-
-### Estructura de Tabla
-Todas las tablas generadas incluyen:
-- `id`: Columna autoincremental (BIGINT AUTO_INCREMENT, BIGSERIAL, etc.)
-- Columnas de datos según el mapeo configurado
-
-### Autoincremento por Motor
-- **MySQL/MariaDB**: `BIGINT AUTO_INCREMENT`
-- **PostgreSQL**: `BIGSERIAL` o `IDENTITY`
-- **Firebird**: `BIGINT GENERATED BY DEFAULT AS IDENTITY`
-
-## 📊 Ejemplos de Uso
-
-### Ejemplo 1: Importar catálogo de libros
-```
-1. Abrir ejemplos/libros_ejemplo.xlsx
-2. Cargar hojas → Seleccionar "Libros"
-3. Inferir mapeo
-4. Configurar MySQL local
-5. Nombre tabla: "libros"
-6. Crear tabla + Transacciones
-7. Importar
-```
-
-### Ejemplo 2: Migración de datos
-```
-1. Archivo Excel con múltiples hojas
-2. Seleccionar todas las hojas
-3. Inferir mapeo individual
-4. Configurar PostgreSQL
-5. Modo: Append (agregar a tablas existentes)
-6. Importar
-```
-
-### Ejemplo 3: Validación antes de importar
-```
-1. Cargar archivo Excel
-2. Mapeo de columnas
-3. Activar "Dry-run"
-4. Importar → Solo genera SQL
-5. Revisar SQL generado
-6. Desactivar dry-run y ejecutar
-```
-
-## 🐛 Troubleshooting
-
-### Error: "Driver no encontrado"
-- Verificar que el driver JDBC esté incluido en el classpath
-- Ejecutar: `mvn clean install`
-
-### Error: "Conexión rechazada"
-- Verificar que la base de datos esté ejecutándose
-- Verificar host, puerto y credenciales
-- Usar botón "Probar Conexión"
-
-### Error de memoria con archivos grandes
-- Aumentar heap de JVM: `java -Xmx4g -jar importador-db.jar`
-- Reducir tamaño de batch
-
-### Caracteres especiales no se importan correctamente
-- Verificar encoding de la base de datos (UTF-8)
-- Para MySQL: `ALTER DATABASE importador_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
+---
 
 ## 🤝 Contribuciones
 
 Las contribuciones son bienvenidas. Por favor:
-1. Fork el proyecto
-2. Crear una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. Commit de cambios (`git commit -m 'Add some AmazingFeature'`)
+
+1. Haz un fork del proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit de tus cambios (`git commit -m 'Add: AmazingFeature'`)
 4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abrir un Pull Request
-
-## 📝 Licencia
-
-Este proyecto está bajo la Licencia MIT. Ver archivo `LICENSE` para más detalles.
-
-## 👤 Autor
-
-**RafaLopezZz**
-
-## 🙏 Agradecimientos
-
-- Apache POI por la excelente biblioteca de manejo de Excel
-- JavaFX por la plataforma de UI
-- HikariCP por el pool de conexiones de alto rendimiento
-- Comunidad de código abierto
+5. Abre un Pull Request
 
 ---
 
-## 🎓 Tutorial de Construcción
-
-¿Quieres aprender a construir este proyecto desde cero? Tenemos un **tutorial completo paso a paso** que te enseñará:
-
-- ✅ Arquitectura MVC con JavaFX
-- ✅ Procesamiento de archivos Excel con Apache POI
-- ✅ Conexiones JDBC y connection pooling
-- ✅ Diseño de interfaces con FXML y CSS
-- ✅ Threading y programación concurrente
-- ✅ Testing con JUnit 5
-- ✅ Build automation con Maven
-
-### 📚 Documentación del Tutorial
-
-1. **[GUIA_TUTORIAL.md](./GUIA_TUTORIAL.md)** - 🗺️ Visión general y estructura completa
-2. **[ROADMAP_TUTORIAL.md](./ROADMAP_TUTORIAL.md)** - 📊 Hoja de ruta visual y checklist
-3. **[TUTORIAL_CONSTRUCCION.md](./TUTORIAL_CONSTRUCCION.md)** - 📘 Parte 1: Fundamentos
-4. **[TUTORIAL_CONSTRUCCION_PARTE_2.md](./TUTORIAL_CONSTRUCCION_PARTE_2.md)** - 📗 Parte 2: Servicios e Interfaz
-5. **[TUTORIAL_CONSTRUCCION_PARTE_3.md](./TUTORIAL_CONSTRUCCION_PARTE_3.md)** - 📕 Parte 3: Controlador y Finalización
-
-### ⏱️ Información del Tutorial
-
-- **Duración:** 20-24 horas
-- **Nivel:** Intermedio-Avanzado
-- **Líneas de código:** ~4,500
-- **Archivos:** 20+ clases Java
-
-### 🚀 Comenzar el Tutorial
-
-```bash
-# 1. Lee la guía general
-code GUIA_TUTORIAL.md
-
-# 2. Revisa la hoja de ruta
-code ROADMAP_TUTORIAL.md
-
-# 3. ¡Empieza a codificar!
-code TUTORIAL_CONSTRUCCION.md
-```
-
-### 🎯 Lo Que Aprenderás
-
-```
-Arquitectura          →  MVC, Service Layer, Value Objects
-JavaFX                →  FXML, CSS, Properties, Tasks
-Procesamiento Excel   →  Apache POI, Type Inference
-Bases de Datos        →  JDBC, HikariCP, Transactions
-Calidad               →  Tests, Logging, Error Handling
-Distribución          →  Maven Package, JAR Ejecutable
-```
-
----
-
-**⭐ Si este proyecto te fue útil, considera darle una estrella en GitHub!**
+<p align="center">
+  Desarrollado con ❤️ por RafaLopezZz
+</p>

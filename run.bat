@@ -4,6 +4,19 @@ echo   ImportadorDB - Excel to Database
 echo ====================================
 echo.
 
+REM Configurar Java 25
+set "JAVA_HOME=C:\Program Files\Microsoft\jdk-25.0.1.8-hotspot"
+set "PATH=%JAVA_HOME%\bin;%PATH%"
+
+REM Verificar versión de Java
+echo Verificando Java...
+java -version 2>&1 | findstr "25" >nul
+if %ERRORLEVEL% NEQ 0 (
+    echo ADVERTENCIA: No se detectó Java 25. Verifique la instalación.
+    echo Se continuará con la versión detectada...
+)
+echo.
+
 REM Verificar si Maven está instalado
 where mvn >nul 2>nul
 if %ERRORLEVEL% NEQ 0 (

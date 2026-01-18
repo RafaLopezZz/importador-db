@@ -94,9 +94,17 @@
     -fx-padding: 10 20 10 20;
 }
 
+.tab .tab-label {
+    -fx-text-fill: #34495e;
+}
+
 .tab:selected {
     -fx-background-color: white;
     -fx-font-weight: bold;
+}
+
+.tab:selected .tab-label {
+    -fx-text-fill: #2c3e50;
 }
 
 .tab:hover {
@@ -133,6 +141,7 @@
 /* ===== TEXT FIELDS ===== */
 .text-field, .password-field {
     -fx-background-color: white;
+    -fx-text-fill: #2c3e50;
     -fx-background-radius: 3;
     -fx-border-color: #bdc3c7;
     -fx-border-width: 1;
@@ -148,10 +157,15 @@
 /* ===== COMBO BOX ===== */
 .combo-box {
     -fx-background-color: white;
+    -fx-text-fill: #2c3e50;
     -fx-background-radius: 3;
     -fx-border-color: #bdc3c7;
     -fx-border-width: 1;
     -fx-border-radius: 3;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #2c3e50;
 }
 
 .combo-box:focused {
@@ -162,6 +176,7 @@
 /* ===== CHECK BOX ===== */
 .check-box {
     -fx-font-size: 13px;
+    -fx-text-fill: #2c3e50;
 }
 
 .check-box:selected .box {
@@ -176,6 +191,10 @@
     -fx-border-color: #bdc3c7;
     -fx-border-width: 1;
     -fx-border-radius: 3;
+}
+
+.spinner .text-field {
+    -fx-text-fill: #2c3e50;
 }
 
 /* ===== TABLE VIEW ===== */
@@ -195,23 +214,73 @@
 
 .table-view .column-header-background {
     -fx-background-color: #2c3e50;
+    -fx-text-fill: white;
+}
+
+/* ===== TABLES ===== */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 5;
+}
+
+.table-view .column-header {
+    -fx-background-color: #ecf0f1;
+    -fx-border-color: #bdc3c7;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #2c3e50;
+    -fx-font-weight: bold;
 }
 
 .table-view .table-cell {
     -fx-border-color: #ecf0f1;
     -fx-padding: 5;
+    -fx-text-fill: #2c3e50;
+}
+
+.table-view .table-cell .text {
+    -fx-fill: #2c3e50;
+}
+
+.table-view .table-cell .label {
+    -fx-text-fill: #2c3e50;
 }
 
 .table-row-cell {
     -fx-background-color: white;
+    -fx-text-fill: #2c3e50;
+}
+
+.table-row-cell .text {
+    -fx-fill: #2c3e50;
 }
 
 .table-row-cell:odd {
     -fx-background-color: #f8f9fa;
+    -fx-text-fill: #2c3e50;
+}
+
+.table-row-cell:odd .text {
+    -fx-fill: #2c3e50;
 }
 
 .table-row-cell:selected {
     -fx-background-color: #aed6f1;
+    -fx-text-fill: #1a252f;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #1a252f;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #1a252f;
+}
+
+.table-row-cell:selected .table-cell .text {
+    -fx-fill: #1a252f;
 }
 
 .table-row-cell:hover {
@@ -252,10 +321,12 @@
 
 .text-area .content {
     -fx-background-color: #2c3e50;
+    -fx-text-fill: #ecf0f1;
 }
 
 .text-area .scroll-pane {
     -fx-background-color: #2c3e50;
+    -fx-text-fill: #ecf0f1;
 }
 
 /* ===== LABELS ===== */
