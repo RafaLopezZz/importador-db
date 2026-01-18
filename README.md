@@ -1,6 +1,6 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/Java-25-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 25"/>
-  <img src="https://img.shields.io/badge/JavaFX-25-1a73e8?style=for-the-badge&logo=java&logoColor=white" alt="JavaFX 25"/>
+  <img src="https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21"/>
+  <img src="https://img.shields.io/badge/JavaFX-21-1a73e8?style=for-the-badge&logo=java&logoColor=white" alt="JavaFX 21"/>
   <img src="https://img.shields.io/badge/Maven-3.6+-C71A36?style=for-the-badge&logo=apache-maven&logoColor=white" alt="Maven"/>
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License MIT"/>
 </p>
@@ -9,7 +9,6 @@
 
 <p align="center">
   <strong>Herramienta profesional para importar archivos Excel a bases de datos relacionales</strong>
-  La herramienta nace de la necesidad de simplificar y agilizar el proceso de migración de datos desde hojas de cálculo Excel hacia bases de datos relacionales populares como MySQL, PostgreSQL, MariaDB y Firebird. Muchas organizaciones manejan grandes volúmenes de datos en formatos Excel y requieren una solución eficiente, segura y fácil de usar para transferir estos datos a sus sistemas de gestión de bases de datos.
 </p>
 
 <p align="center">
@@ -37,7 +36,7 @@
 
 ### Requisitos
 
-- **Java 25+** ([Microsoft OpenJDK](https://learn.microsoft.com/es-es/java/openjdk/download) o [Eclipse Adoptium](https://adoptium.net/))
+- **Java 21+** ([Microsoft OpenJDK](https://learn.microsoft.com/es-es/java/openjdk/download) o [Eclipse Adoptium](https://adoptium.net/))
 - **Maven 3.6+** ([Descargar](https://maven.apache.org/download.cgi))
 - **Base de datos**: MySQL 8.0+ | PostgreSQL 12+ | MariaDB 10.5+ | Firebird 3.0+
 
@@ -138,17 +137,17 @@ Para más detalles técnicos, consulta la [documentación de arquitectura](docs/
 
 | Categoría | Tecnología | Versión |
 |-----------|------------|---------|
-| **UI** | JavaFX | 25.0.1 |
+| **UI** | JavaFX | 21 |
 | **Componentes UI** | MaterialFX | 11.17.0 |
-| **Excel** | Apache POI | 5.4.0 |
-| **Conexiones** | HikariCP | 6.2.1 |
-| **MySQL** | mysql-connector-j | 9.2.0 |
-| **PostgreSQL** | postgresql | 42.7.5 |
-| **MariaDB** | mariadb-java-client | 3.5.3 |
-| **Firebird** | jaybird | 6.0.0 |
-| **Logging** | SLF4J + Logback | 2.0.17 / 1.5.16 |
-| **JSON** | Gson | 2.12.1 |
-| **Testing** | JUnit 5 + Mockito | 5.12.0 / 5.15.2 |
+| **Excel** | Apache POI | 5.2.5 |
+| **Conexiones** | HikariCP | 5.1.0 |
+| **MySQL** | mysql-connector-j | 8.3.0 |
+| **PostgreSQL** | postgresql | 42.7.2 |
+| **MariaDB** | mariadb-java-client | 3.3.2 |
+| **Firebird** | jaybird | 5.0.4 |
+| **Logging** | SLF4J + Logback | 2.0.12 / 1.5.0 |
+| **JSON** | Gson | 2.10.1 |
+| **Testing** | JUnit 5 + Mockito | 5.10.2 / 5.10.0 |
 
 ---
 
@@ -168,7 +167,7 @@ mvn test -Dsurefire.useFile=false
 
 El directorio `ejemplos/` contiene scripts SQL para configurar bases de datos de prueba:
 
-```bash
+```
 ejemplos/
 ├── README.md
 └── sql/
@@ -220,5 +219,5 @@ Las contribuciones son bienvenidas. Por favor:
 ---
 
 <p align="center">
-  Desarrollado con ❤️ por RafaLopezZz
+  Desarrollado con ❤️ usando Java y JavaFX
 </p>
